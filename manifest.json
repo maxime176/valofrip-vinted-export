@@ -1,9 +1,12 @@
 {
   "manifest_version": 3,
   "name": "Valofrip — Vinted → Leboncoin + Beebs",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Depuis une annonce Vinted : pré-remplissage Leboncoin (catégorie, adresse, poids, marque, état) et export vers Beebs.",
-  "permissions": ["storage", "unlimitedStorage"],
+  "permissions": [
+    "storage",
+    "unlimitedStorage"
+  ],
   "host_permissions": [
     "*://*.vinted.fr/*",
     "*://*.vinted.com/*",
@@ -13,26 +16,43 @@
   ],
   "content_scripts": [
     {
-      "matches": ["*://*.vinted.fr/*", "*://*.vinted.com/*"],
-      "js": ["content-vinted.js"],
+      "matches": [
+        "*://*.vinted.fr/*",
+        "*://*.vinted.com/*"
+      ],
+      "js": [
+        "content-vinted.js"
+      ],
       "run_at": "document_idle"
     },
     {
-      "matches": ["https://*.vinted.fr/*", "https://*.vinted.net/*", "https://*.beebs.app/*"],
-      "js": ["content-beebs.js"],
-      "css": ["content-beebs.css"],
+      "matches": [
+        "https://*.vinted.fr/*",
+        "https://*.vinted.net/*",
+        "https://*.beebs.app/*"
+      ],
+      "js": [
+        "content-beebs.js"
+      ],
+      "css": [
+        "content-beebs.css"
+      ],
       "run_at": "document_idle"
     },
     {
-      "matches": ["*://*.leboncoin.fr/deposer-une-annonce*"],
-      "js": ["content-leboncoin.js"],
+      "matches": [
+        "*://*.leboncoin.fr/deposer-une-annonce*"
+      ],
+      "js": [
+        "content-leboncoin.js"
+      ],
       "run_at": "document_idle"
     }
   ],
-  "background": { "service_worker": "background.js" },
-  "action": {
-    "default_popup": "popup.html",
-    "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  "background": {
+    "service_worker": "background.js"
   },
-  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  "action": {
+    "default_popup": "popup.html"
+  }
 }
